@@ -5,7 +5,7 @@ import { useState } from "react";
 export function MobileNav({ items }: { items: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="xl:hidden">
+    <div className="shrink-0 xl:hidden">
       <button
         aria-expanded={open}
         aria-label="Menu"

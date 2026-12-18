@@ -14,12 +14,12 @@ export const primaryNav = [
 
 export function Logo() {
   return (
-    <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="IACA home">
-      <span className="grid h-10 w-10 place-items-center border border-ink font-serif text-[0.95rem] font-semibold tracking-wide">
+    <Link href="/" className="flex min-w-0 items-center gap-3 xl:shrink-0" aria-label="IACA home">
+      <span className="grid h-10 w-10 shrink-0 place-items-center border border-ink font-serif text-[0.95rem] font-semibold tracking-wide">
         IA
       </span>
       <span className="leading-tight">
-        <span className="block whitespace-nowrap font-serif text-[1rem] font-semibold sm:text-[1.05rem]">
+        <span className="block font-serif text-[0.98rem] font-semibold leading-snug sm:whitespace-nowrap sm:text-[1.05rem]">
           International Art Custody Authority
         </span>
         <span className="hidden text-[0.68rem] uppercase tracking-[0.16em] text-ink-soft sm:block">

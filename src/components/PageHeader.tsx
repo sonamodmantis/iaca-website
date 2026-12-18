@@ -29,7 +29,7 @@ export function Prose({ children, aside }: { children: React.ReactNode; aside?: 
 
 export function Notice({ children }: { children: React.ReactNode }) {
   return (
-    <div className="border-l-2 border-accent bg-accent-soft px-5 py-4 text-sm leading-relaxed text-ink">
+    <div className="h-fit border-l-2 border-accent bg-accent-soft px-5 py-4 text-sm leading-relaxed text-ink">
       {children}
     </div>
   );
