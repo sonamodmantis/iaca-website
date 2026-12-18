@@ -6,7 +6,7 @@ Allow about 30 minutes. You need accounts on GitHub, Supabase and Vercel (free p
 
 1. Create a project at <https://supabase.com/dashboard/projects>. Pick the region closest to most visitors.
 2. **Run the database setup.** In *SQL Editor*, run each file in `supabase/migrations/` in order
-   (`0001`, `0002`, `0003`), then `supabase/seed.sql`.
+   (`0001` to `0004`), then `supabase/seed.sql`.
    With the Supabase CLI instead: `supabase link --project-ref <ref>` then `supabase db push`.
 3. **Turn off public sign-ups.** *Authentication → Sign In / Providers →* disable **Allow new users to sign up**.
    Admins are invited, never self-registered.
@@ -18,18 +18,18 @@ Allow about 30 minutes. You need accounts on GitHub, Supabase and Vercel (free p
    - Reset password: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`
 6. **Two-step verification.** *Authentication → Multi-Factor* : make sure **TOTP (authenticator app)** is enabled.
 7. **Create the first admin.**
-   - *Authentication → Users → Invite user*, enter the admin's email.
-   - In *SQL Editor* run (with the right email):
+   - Put the admin's email on the allowlist in *SQL Editor*:
      ```sql
-     insert into public.admins (user_id)
-     select id from auth.users where email = 'admin@example.org';
+     insert into public.admin_emails (email) values ('admin@example.org');
      ```
+   - *Authentication → Users → Invite user*, enter the same email. Anyone invited with an allowlisted email
+     becomes an admin automatically.
    - The admin opens the invite email, sets a password (12+ characters) and sets up an authenticator app.
 8. Copy from *Project Settings → API*: the **Project URL**, the **anon public** key and the **service_role** key.
    The service_role key is a secret: paste it only into Vercel, never into chat, email or code.
 
-To add more admins later, repeat step 7. To remove one, `delete from public.admins where user_id = ...`
-and delete the user under *Authentication → Users*.
+To add more admins later, repeat step 7. To remove one, delete the email from `public.admin_emails`,
+run `delete from public.admins where user_id = ...` and delete the user under *Authentication → Users*.
 
 ## 2. Vercel (hosting)
 
