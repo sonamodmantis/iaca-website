@@ -101,10 +101,11 @@ export async function saveDocument(fd: FormData) {
     if (file.size > 25 * 1024 * 1024) fail(path, "PDF must be under 25 MB.");
     const head = new Uint8Array(await file.slice(0, 5).arrayBuffer());
     if (file.type !== "application/pdf" || String.fromCharCode(...head) !== "%PDF-") fail(path, "Please upload a valid PDF.");
-    file_path = `${code}/${code}-v${version}.pdf`;
+    // Random suffix so draft files cannot be found by guessing their address.
+    file_path = `${code}/${code}-v${version}-${crypto.randomUUID().slice(0, 8)}.pdf`;
     const { error } = await sb.storage
       .from("publications")
-      .upload(file_path, file, { contentType: "application/pdf", upsert: true });
+      .upload(file_path, file, { contentType: "application/pdf" });
     if (error) fail(path, `Upload failed: ${error.message}`);
   }
 
@@ -254,7 +255,7 @@ export async function saveMember(fd: FormData) {
     const isWebp = String.fromCharCode(...b.slice(8, 12)) === "WEBP";
     if (!isJpg && !isPng && !isWebp) fail(path, "That file is not a valid image.");
     const ext = file.type.split("/")[1].replace("jpeg", "jpg");
-    photo_path = `people/${slug}-${Date.now()}.${ext}`;
+    photo_path = `people/${slug}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
     const { error } = await sb.storage.from("publications").upload(photo_path, file, { contentType: file.type });
     if (error) fail(path, `Upload failed: ${error.message}`);
   }

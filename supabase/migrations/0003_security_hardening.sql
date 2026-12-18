@@ -84,3 +84,7 @@ update storage.buckets
    set file_size_limit = 26214400, -- 25 MB
        allowed_mime_types = array['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
  where id = 'publications';
+
+-- Files in a public bucket are served by URL without any SELECT policy.
+-- Removing the SELECT policy stops anyone from listing every file in the bucket.
+drop policy if exists "public read publications" on storage.objects;
