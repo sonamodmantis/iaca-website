@@ -6,7 +6,7 @@ Allow about 30 minutes. You need accounts on GitHub, Supabase and Vercel (free p
 
 1. Create a project at <https://supabase.com/dashboard/projects>. Pick the region closest to most visitors.
 2. **Run the database setup.** In *SQL Editor*, run each file in `supabase/migrations/` in order
-   (`0001` to `0004`), then `supabase/seed.sql`.
+   (`0001` to `0005`), then `supabase/seed.sql`. Or run `supabase/database-setup.sql`, which contains all of them.
    With the Supabase CLI instead: `supabase link --project-ref <ref>` then `supabase db push`.
 3. **Turn off public sign-ups.** *Authentication → Sign In / Providers →* disable **Allow new users to sign up**.
    Admins are invited, never self-registered.
