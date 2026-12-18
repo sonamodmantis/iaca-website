@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# International Art Custody Authority (IACA) website
 
-## Getting Started
+The public website and content administration system for
+[internationalartcustody.org](https://internationalartcustody.org).
 
-First, run the development server:
+- **Framework:** Next.js 16 (App Router, server components, server actions)
+- **Database, file storage and login:** Supabase (Postgres with Row Level Security)
+- **Hosting:** Vercel
+
+See **[SETUP.md](SETUP.md)** for first-time setup and deployment, and
+**[ADMIN-GUIDE.md](ADMIN-GUIDE.md)** for how the team updates content.
+
+## What's on the site
+
+| Page | Path | Content source |
+| --- | --- | --- |
+| Home | `/` | Text + live lists from the database |
+| About | `/about` | Text |
+| Custody Framework (ICF, modules 1–5) | `/custody-framework` | Text |
+| Publications | `/publications`, `/publications/[code]` | `documents` table + PDF storage |
+| Revision Log | `/revision-log` | Built automatically from `documents` |
+| Reference Index (CDRI) lookup | `/reference-index` | `cdri_records` table |
+| Documentation Alignment Program | `/documentation-alignment-program` | `dap_applications` table |
+| News & Key Dates | `/news`, `/news/[slug]` | `news`, `key_dates` tables |
+| Advisory Structure and member profiles | `/advisory-structure`, `/advisory-structure/[slug]` | Text + `advisory_members` table |
+| Institutional Position, Privacy, Terms | | Text |
+| Contact | `/contact` | Form saved to `contact_messages` |
+| RSS feed | `/feed.xml` | News, document releases, key dates |
+| Admin area | `/admin` | Login + two-step verification |
+
+## Local development
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in Supabase values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase values the public pages still render, using the three documents
+from the current Revision Log as sample content. Forms and the admin area need Supabase.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+SQL migrations are in `supabase/migrations/` and must be applied in order.
+`supabase/seed.sql` loads the three existing documents (CGN-001, CGN-002, GOV-001).
 
-## Learn More
+## Security
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See the Security section of [SETUP.md](SETUP.md).

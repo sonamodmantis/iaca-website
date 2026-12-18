@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: #f7f5f0;
+  --color-card: #ffffff;
+  --color-ink: #16202e;
+  --color-ink-soft: #4a5566;
+  --color-rule: #ddd8cc;
+  --color-accent: #7a2e2a;
+  --color-accent-soft: #f1e6e2;
+  --color-ok: #2f6b45;
+  --color-warn: #8a5a12;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-serif-display);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.prose-iaca h2 {
+  font-family: var(--font-serif-display);
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.prose-iaca h3 {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.prose-iaca p {
+  color: var(--color-ink-soft);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.prose-iaca ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+.prose-iaca ul li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--color-ink-soft);
+  line-height: 1.7;
+  margin-bottom: 0.35rem;
+}
+.prose-iaca ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--color-accent);
+}
+.prose-iaca a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--color-rule);
+  background: #fff;
+  padding: 0.6rem 0.75rem;
+  border-radius: 2px;
+  font-size: 0.95rem;
+}
+.field:focus {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
+}
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.35rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 2px;
+}
+.btn:hover {
+  background: #0b121c;
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-ink);
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 2px;
+}
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-accent);
 }
