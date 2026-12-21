@@ -1,0 +1,9 @@
+# Optional: automatic deployment with cPanel "Git Version Control".
+# After cPanel pulls this repository, "Deploy HEAD Commit" copies the website files into public_html.
+# Your database and uploaded files are never touched.
+# If the site lives somewhere other than public_html (for example an addon domain), change DEPLOYPATH.
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/cp -R site/. $DEPLOYPATH

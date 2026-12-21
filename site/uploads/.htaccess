@@ -1,0 +1,13 @@
+# Uploaded PDFs and photos. Scripts placed here can never run.
+<FilesMatch "\.(?i:php\d?|phtml|phar|pht|pl|py|cgi|sh|asp|aspx|jsp|html?|shtml|svg|js|htaccess)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
