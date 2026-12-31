@@ -1,4 +1,5 @@
 <?= render_view('admin/_h1', ['h1' => 'Reference Index (CDRI)', 'sub' => "Record a documented custody event. A URN in the format IACA-CDRI-YYYY-XXXX is issued automatically, numbered in sequence for the event's year."]) ?>
+<p class="mb-6 text-sm">Many events to add? <a class="underline" href="<?= e(url('admin/cdri-import')) ?>">Import from a file</a></p>
 <section class="mb-8 border border-rule bg-card p-6">
   <h2 class="mb-4 font-semibold">Issue a new URN</h2>
   <form method="post" action="<?= e(url('admin/cdri')) ?>" class="grid gap-4 md:grid-cols-3">
@@ -43,7 +44,7 @@
       <?php foreach ($items as $r): ?>
         <tr>
           <td class="p-3 font-mono"><?= e($r['urn']) ?></td>
-          <td class="p-3"><?= e($r['event_type']) ?></td>
+          <td class="p-3"><?= e($r['event_type']) ?><?php if ($r['summary']): ?><p class="text-xs text-ink-soft"><?= e($r['summary']) ?></p><?php endif; ?></td>
           <td class="p-3"><?= e(format_date($r['event_date'])) ?></td>
           <td class="p-3"><?= e($r['jurisdiction']) ?></td>
           <td class="p-3">

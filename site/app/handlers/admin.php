@@ -347,6 +347,52 @@ switch ($sub) {
             'items' => rows('SELECT * FROM cdri_records ORDER BY created_at DESC, id DESC LIMIT 500'),
         ]);
 
+    // ------------------------------------------------------------ CDRI import
+    case 'cdri-import':
+        require_once APP . '/lib/cdri_import.php';
+        // The uploaded rows wait in the admin session until they are confirmed.
+        $import = $_SESSION['cdri_import'] ?? ['batch' => '', 'rows' => [], 'errors' => []];
+        if (is_post()) {
+            $action = input('action', 20);
+            if ($action === 'upload') {
+                $f = $_FILES['file'] ?? null;
+                if (!$f || is_array($f['error']) || $f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) $done('Please choose a file to import.', true);
+                if ($f['size'] > 2 * 1024 * 1024) $done('The file is too large. An import file can be up to 2 MB.', true);
+                $parsed = parse_cdri_csv((string)file_get_contents($f['tmp_name']));
+                if ($parsed['errors']) $parsed['rows'] = []; // all or nothing
+                $_SESSION['cdri_import'] = ['batch' => random_token(8)] + $parsed;
+                redirect($back);
+            }
+            // A preview left open in another tab must not act on a newer file.
+            if ($import['batch'] === '' || input('batch', 50) !== $import['batch']) $done('This preview is out of date. Please upload the file again.', true);
+            $picked = array_intersect_key($import['rows'], array_flip(array_map('intval', array_filter((array)($_POST['pick'] ?? []), 'is_string'))));
+            if (!$picked) $done('No rows were ticked, so nothing changed.', true);
+            if ($action === 'issue') {
+                $n = import_cdri_rows($picked, (bool)checked('is_public'));
+                $done($n === 1 ? '1 number issued.' : "$n numbers issued.");
+            }
+            if ($action === 'visibility') {
+                $n = 0;
+                foreach ($picked as $r) {
+                    if (!($f = cdri_issued_for($r))) continue;
+                    q('UPDATE cdri_records SET is_public = ? WHERE id = ?', [input('public', 1) === '1' ? 1 : 0, $f['id']]);
+                    $n++;
+                }
+                $done(($n === 1 ? '1 record is' : "$n records are") . (input('public', 1) === '1' ? ' now shown on the website.' : ' now hidden from the website.'));
+            }
+            $done('Nothing changed.', true);
+        }
+        if (input('download', 1, 'get') === '1' && $import['rows']) {
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="reference-index-numbers.csv"');
+            exit(cdri_import_csv($import['rows']));
+        }
+        admin_page('admin/cdri-import', 'Import from a file', [
+            'items' => array_map(fn($r) => $r + ['issued' => cdri_issued_for($r)], $import['rows']),
+            'errors' => $import['errors'],
+            'batch' => $import['batch'],
+        ]);
+
     // ------------------------------------------------------------ DAP
     case 'applications':
         if (is_post()) {

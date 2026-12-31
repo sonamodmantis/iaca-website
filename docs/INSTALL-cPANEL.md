@@ -93,7 +93,7 @@ Everything is done in the admin panel at `/admin`. Changes appear on the website
 | **News** | News, notices and releases. Set a future **Publish at** time to schedule one. |
 | **Key dates** | Releases, consultation windows, meetings and deadlines. Past dates move to "Past" automatically. |
 | **Advisory members** | People on the Advisory Structure page, each with a profile page and optional photo. |
-| **Reference Index** | Issue a CDRI number (`IACA-CDRI-2026-0001`, `-0002` …) for a custody event. |
+| **Reference Index** | Issue a CDRI number (`IACA-CDRI-2026-0001`, `-0002` …) for a custody event. To add many at once, click **Import from a file**: you see a preview before anything is saved. |
 | **DAP applications** | Applications from the website. Set **Aligned** to issue a 12-month Alignment Statement that anyone can check on the DAP page. |
 | **Messages** | Contact form messages. Reply by email, then **Mark handled**. |
 | **Pages** | Add your own pages (see below). |
