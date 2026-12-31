@@ -33,6 +33,8 @@
         <li><span class="font-mono text-ink">HAN</span> · Handling Advisory Note</li>
         <li><span class="font-mono text-ink">RKM</span> · Record-Keeping Reference Model</li>
         <li><span class="font-mono text-ink">GOV</span> · Governance</li>
+        <li><span class="font-mono text-ink">WPR</span> · White Paper</li>
+        <li><span class="font-mono text-ink">RPT</span> · Report</li>
       </ul>
     </div>
   </div>

@@ -7,6 +7,8 @@ const DOC_CATEGORIES = [
     'Handling Advisory Note',
     'Record-Keeping Reference Model',
     'Governance',
+    'White Paper',
+    'Report',
 ];
 const CDRI_EVENT_TYPES = ['Intake', 'Condition Report', 'Transfer of Custody', 'Storage', 'Cross-Border Movement'];
 const DATE_KINDS = ['Release', 'Consultation', 'Meeting', 'Deadline', 'Milestone'];
