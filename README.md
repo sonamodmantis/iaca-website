@@ -39,7 +39,7 @@ Schema changes go in `migrations()` in `site/app/lib/db.php` as a new numbered s
 - RSS feed (`/feed.xml`), sitemap (`/sitemap.xml`), `robots.txt`, canonical and Open Graph tags,
   optional Google Analytics 4 and Search Console verification (set in admin Settings).
 - Admin panel: publications with automatic superseding, news with scheduling, key dates, advisory members,
-  CDRI URN issuing, DAP review with 12-month statements, contact messages, extra pages, admin invitations,
+  CDRI URN issuing (one at a time or by CSV import), DAP review with 12-month statements, contact messages, extra pages, admin invitations,
   settings and one-click database backup.
 
 ## Security
